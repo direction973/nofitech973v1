@@ -64,6 +64,20 @@ textarea{min-height:130px;resize:vertical}
 button{font:inherit;font-weight:700;padding:14px 26px;border:0;border-radius:6px;background:var(--blue);color:var(--white);cursor:pointer;justify-self:start}
 button:hover{background:var(--navy)}
 .coords p{margin:0 0 14px}
+
+.wa{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;display:flex;align-items:center;gap:10px;padding:13px 18px 13px 14px;background:#25D366;color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:999px;box-shadow:0 4px 14px rgba(1,22,57,.35)}
+.wa:hover{background:#1EBE5A}
+.wa svg{flex:none}
+.avis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.avis{background:var(--white);border:1px solid var(--line);border-top:4px solid var(--orange);border-radius:6px;padding:22px}
+.avis .stars{color:var(--orange);font-size:20px;letter-spacing:2px;margin:0 0 8px}
+.avis blockquote{margin:0 0 12px}
+.avis cite{font-style:normal;font-weight:700;color:var(--navy);display:block}
+.avis small{color:#4A5D73}
+.avis-vide{background:var(--white);border:1px dashed #7D93A8;border-radius:6px;padding:28px;max-width:640px}
+.avis-vide p{margin:0 0 18px}
+.btn.wabtn{background:#25D366;border-color:#25D366;color:#fff}
+@media (max-width:700px){.wa span{display:none}.wa{padding:14px}}
 footer{background:var(--navy);color:#A9BDD2;font-size:14px;padding:22px 0}
 @media (max-width:700px){.bar nav{display:none}.hero .wrap{grid-template-columns:1fr;padding-top:40px;padding-bottom:44px}.hero img{max-width:170px;order:-1;justify-self:start}section{padding:48px 0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -79,6 +93,7 @@ footer{background:var(--navy);color:#A9BDD2;font-size:14px;padding:22px 0}
     <nav aria-label="Navigation principale">
       <a href="#services">Services</a>
       <a href="#apropos">Pourquoi nous</a>
+      <a href="#avis">Avis</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -139,11 +154,34 @@ footer{background:var(--navy);color:#A9BDD2;font-size:14px;padding:22px 0}
   </div>
 </section>
 
+<section id="avis">
+  <div class="wrap">
+    <h2>Avis clients</h2>
+    <p class="lead">La confiance de nos clients est notre meilleure référence.</p>
+    <!-- Pour ajouter un avis réel : copiez le bloc ci-dessous entre les deux balises de la grille (juste après), remplacez le texte, puis supprimez le bloc « avis-vide » une fois que vous avez des avis.
+    <article class="avis">
+      <p class="stars" aria-label="5 étoiles sur 5">★★★★★</p>
+      <blockquote>Texte de l'avis du client.</blockquote>
+      <cite>Prénom N.</cite><small>Type de prestation, lieu</small>
+    </article>
+    -->
+    <div class="avis-grid">
+    </div>
+    <div class="avis-vide">
+      <p><strong>Vous avez fait appel à Nofitech Guyane ?</strong><br>Partagez votre expérience, elle sera publiée ici avec votre accord.</p>
+      <div class="btns">
+        <a class="btn wabtn" href="https://wa.me/594694482446?text=Bonjour%2C%20je%20souhaite%20laisser%20un%20avis%20sur%20Nofitech%20Guyane%20%3A%20">Laisser un avis par WhatsApp</a>
+        <a class="btn" style="color:var(--navy)" href="mailto:contact@nofitechguyane.com?subject=Mon%20avis%20sur%20Nofitech%20Guyane">Par e-mail</a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="contact" class="contact">
   <div class="wrap cgrid">
     <div>
       <h2>Demander un devis</h2>
-      <form action="https://formsubmit.co/direction@nofitechguyane.com" method="POST" enctype="multipart/form-data" id="devis">
+      <form action="https://formsubmit.co/contact@nofitechguyane.com" method="POST" enctype="multipart/form-data" id="devis">
         <input type="hidden" name="_subject" value="Nouvelle demande de devis – site Nofitech Guyane">
         <input type="hidden" name="_template" value="table">
         <input type="hidden" name="_next" value="https://nofitechguyane.com/merci.html">
@@ -161,13 +199,15 @@ footer{background:var(--navy);color:#A9BDD2;font-size:14px;padding:22px 0}
     <div class="coords">
       <h2>Nous joindre</h2>
       <p><strong>Téléphone</strong><br><a href="tel:+594694482446">06 94 48 24 46</a></p>
-      <p><strong>E-mail</strong><br><a href="mailto:direction@nofitechguyane.com">direction@nofitechguyane.com</a></p>
+      <p><strong>WhatsApp</strong><br><a href="https://wa.me/594694482446?text=Bonjour%20Nofitech%20Guyane%2C%20je%20souhaite%20un%20devis.">Nous écrire sur WhatsApp</a></p>
+      <p><strong>E-mail</strong><br><a href="mailto:contact@nofitechguyane.com">contact@nofitechguyane.com</a></p>
       <p><strong>Zone d'intervention</strong><br>Guyane</p>
     </div>
   </div>
 </section>
 </main>
 
+<a class="wa" href="https://wa.me/594694482446?text=Bonjour%20Nofitech%20Guyane%2C%20je%20souhaite%20un%20devis." aria-label="Nous écrire sur WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="#fff" d="M16 4C9.4 4 4 9.1 4 15.5c0 2.4.8 4.6 2.1 6.4L4.8 27.5l5.8-1.9c1.6.9 3.4 1.4 5.4 1.4 6.6 0 12-5.1 12-11.5S22.6 4 16 4z"/><circle cx="11" cy="15.5" r="1.8" fill="#25D366"/><circle cx="16" cy="15.5" r="1.8" fill="#25D366"/><circle cx="21" cy="15.5" r="1.8" fill="#25D366"/></svg><span>WhatsApp</span></a>
 <footer>
   <div class="wrap">© 2026 Nofitech Guyane. Tous droits réservés.</div>
 </footer>
